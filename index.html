@@ -222,8 +222,7 @@ function render(){
   if(q.t==='essay'){
     app.innerHTML = `<div class="card">
       <div class="qhead"><span class="badge">论述</span><span class="qidx">${idx+1}/${total}</span></div>
-      ${q.src?`<div class="src">出自 ${esc(q.src)}</div>`:''}
-      <div class="stem">${esc(q.q)}</div><div class="fb ok">参考要点</div>
+        <div class="stem">${esc(q.q)}</div><div class="fb ok">参考要点</div>
       <div class="essay">${fmtEssay(q.a||'（无）')}</div></div>`;
     statLine(); syncFooter(); return;
   }
@@ -242,7 +241,6 @@ function render(){
       <span class="qidx">${idx+1} / ${total}</span>
       ${m?`<span class="state ${m.ok?'ok':'bad'}">${m.ok?'✔ 已答对':'✘ 已答错'}</span>`:''}
     </div>
-    ${q.src?`<div class="src">出自 ${esc(q.src)}</div>`:''}
     <div class="stem">${esc(q.q)}</div>
     <div id="opts"></div>
     <div class="fb" id="fb"></div>
